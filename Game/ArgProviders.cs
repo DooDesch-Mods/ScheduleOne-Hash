@@ -1,3 +1,4 @@
+using DooDesch.Compat;
 using Hash.Terminal;
 using Il2CppScheduleOne.AvatarFramework.Emotions;
 using Il2CppScheduleOne.Cutscenes;
@@ -339,7 +340,7 @@ namespace Hash.Game
                 Quest quest = all[i];
                 if (quest == null) continue;
 
-                string title = quest.Title;
+                string title = GameCompat.QuestTitle(quest);
                 if (!string.IsNullOrWhiteSpace(title))
                     yield return new ArgValue(title.Replace(' ', '_').ToLowerInvariant(), ModAttribution.Vanilla, true);
             }
