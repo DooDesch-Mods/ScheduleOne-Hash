@@ -1,3 +1,4 @@
+using DooDesch.Compat;
 using Hash.Terminal;
 using Il2CppScheduleOne.DevUtilities;
 using Il2CppScheduleOne.Interaction;
@@ -241,7 +242,7 @@ namespace Hash.Game
 
                     return closest == null
                         ? Mark.None
-                        : new Mark(MarkKind.Npc, closest.ID.ToLowerInvariant(), closest.FullName);
+                        : new Mark(MarkKind.Npc, closest.ID.ToLowerInvariant(), GameCompat.NpcFullName(closest));
                 }
                 catch (Exception e) { return Failed("#near", e); }
             }
@@ -343,8 +344,9 @@ namespace Hash.Game
 
                 // Read the mask off the game rather than naming layers. Vanilla does the same in five equippables,
                 // and a hardcoded layer index is wrong the first time the project's layers are reordered.
+                // The property is Interaction_SearchMask on 0.4.7 and InteractionMask on 0.4.8.
                 LayerMask mask = Singleton<InteractionManager>.InstanceExists
-                    ? Singleton<InteractionManager>.Instance.Interaction_SearchMask
+                    ? GameCompat.Get<LayerMask>(Singleton<InteractionManager>.Instance, "InteractionMask", "Interaction_SearchMask")
                     : ~0;
 
                 if (!camera.LookRaycast(Range, out RaycastHit hit, mask, includeTriggers: true, radius: Radius))
@@ -371,7 +373,7 @@ namespace Hash.Game
         {
             NPC npc = hit.collider.GetComponentInParent<NPC>();
             if (npc != null && !string.IsNullOrWhiteSpace(npc.ID))
-                return new Mark(MarkKind.Npc, npc.ID.ToLowerInvariant(), npc.FullName);
+                return new Mark(MarkKind.Npc, npc.ID.ToLowerInvariant(), GameCompat.NpcFullName(npc));
 
             LandVehicle vehicle = hit.collider.GetComponentInParent<LandVehicle>();
             if (vehicle != null && !string.IsNullOrWhiteSpace(vehicle.VehicleCode))
