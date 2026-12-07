@@ -10,7 +10,7 @@
 > command printed, remembers what you typed last session, and turns `# give me five OG Kush seeds` into a real
 > command locally with Cactus Needle. The vanilla console is one input field with no output, no help and no memory.
 
-![Version](https://img.shields.io/badge/version-1.3.0-blue)
+![Version](https://img.shields.io/badge/version-1.3.1-blue)
 ![Game](https://img.shields.io/badge/game-Schedule%20I-purple)
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
 ![Sideload](https://img.shields.io/badge/Sideload-required-orange)

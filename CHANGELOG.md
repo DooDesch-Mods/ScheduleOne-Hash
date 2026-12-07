@@ -3,7 +3,7 @@
 All notable changes to hash are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
-## [1.3.0] - 2026-12-07
+## [1.3.1] - 2026-12-07
 
 ### Added
 
