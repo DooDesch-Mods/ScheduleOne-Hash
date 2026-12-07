@@ -1,0 +1,9 @@
+{
+  "Console key opens the terminal": "コンソールキーでターミナルを開く",
+  "ON (default): the key that opened the console now takes the phone out with hash on it. OFF: the vanilla console bar comes back and hash stays reachable only from code. Turn it off if another mod needs the vanilla bar.": "ON（初期値）: これまでコンソールを開いていたキーで、hash を付けた携帯を取り出します。OFF: バニラのコンソールバーが戻り、hash はコードからのみ使えます。別の mod がバニラのバーを必要とする場合はオフにしてください。",
+  "Needle keeps conversation context": "Needle が会話の文脈を保持する",
+  "OFF (default): every '# <request>' is translated independently. ON: later requests may refer to earlier Needle commands and their results.": "OFF（初期値）: 各 '# <request>' は個別に翻訳されます。ON: 後続のリクエストが、以前の Needle コマンドとその結果を参照できます。",
+  "Share the '# ' request log": "'# ' リクエストのログを共有",
+  "OFF (default): nothing leaves this machine. hash always writes each '# <request>', the commands it produced and whether they worked to UserData/Hash/queries.jsonl - open it and read it. ON: that file is uploaded so the requests can be used to make the model better, and cleared once the server has it. It holds no name, no save and no timestamp.": "OFF（初期値）: このマシンから何も送信されません。hash は各 '# <request>'、生成されたコマンド、成功したかどうかを UserData/Hash/queries.jsonl に書き込みます。ファイルを開いて内容を確認できます。ON: このファイルはモデル改善のためにアップロードされ、サーバーが受け取ったあとに削除されます。名前、セーブデータ、タイムスタンプは含まれません。",
+  "No description.": "説明なし。"
+}

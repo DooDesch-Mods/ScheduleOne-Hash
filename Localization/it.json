@@ -1,0 +1,9 @@
+{
+  "Console key opens the terminal": "Il tasto console apre il terminale",
+  "ON (default): the key that opened the console now takes the phone out with hash on it. OFF: the vanilla console bar comes back and hash stays reachable only from code. Turn it off if another mod needs the vanilla bar.": "ON (predefinito): il tasto che apriva la console ora tira fuori il telefono con hash. OFF: torna la barra console originale e hash resta raggiungibile solo dal codice. Disattivalo se un'altra mod ha bisogno della barra originale.",
+  "Needle keeps conversation context": "Needle mantiene il contesto della conversazione",
+  "OFF (default): every '# <request>' is translated independently. ON: later requests may refer to earlier Needle commands and their results.": "OFF (predefinito): ogni '# <request>' viene tradotta da sola. ON: le richieste successive possono riferirsi ai comandi Needle precedenti e ai loro risultati.",
+  "Share the '# ' request log": "Condividi il registro delle richieste '# '",
+  "OFF (default): nothing leaves this machine. hash always writes each '# <request>', the commands it produced and whether they worked to UserData/Hash/queries.jsonl - open it and read it. ON: that file is uploaded so the requests can be used to make the model better, and cleared once the server has it. It holds no name, no save and no timestamp.": "OFF (predefinito): nulla lascia questa macchina. hash scrive ogni '# <request>', i comandi che ha prodotto e se hanno funzionato in UserData/Hash/queries.jsonl; aprilo e leggilo. ON: quel file viene caricato per migliorare il modello e cancellato appena il server lo ha ricevuto. Non contiene nome, salvataggio né orario.",
+  "No description.": "Nessuna descrizione."
+}
