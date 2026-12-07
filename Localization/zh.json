@@ -1,0 +1,9 @@
+{
+  "Console key opens the terminal": "控制台键打开终端",
+  "ON (default): the key that opened the console now takes the phone out with hash on it. OFF: the vanilla console bar comes back and hash stays reachable only from code. Turn it off if another mod needs the vanilla bar.": "ON（默认）：原来打开控制台的按键现在会拿出带有 hash 的手机。OFF：恢复原版控制台栏，hash 只能从代码中调用。如果其他 mod 需要原版控制台栏，请关闭此项。",
+  "Needle keeps conversation context": "Needle 保留对话上下文",
+  "OFF (default): every '# <request>' is translated independently. ON: later requests may refer to earlier Needle commands and their results.": "OFF（默认）：每条 '# <request>' 都单独翻译。ON：后续请求可以引用之前的 Needle 命令及其结果。",
+  "Share the '# ' request log": "分享 '# ' 请求日志",
+  "OFF (default): nothing leaves this machine. hash always writes each '# <request>', the commands it produced and whether they worked to UserData/Hash/queries.jsonl - open it and read it. ON: that file is uploaded so the requests can be used to make the model better, and cleared once the server has it. It holds no name, no save and no timestamp.": "OFF（默认）：没有任何内容离开这台电脑。hash 会把每条 '# <request>'、生成的命令以及是否成功写入 UserData/Hash/queries.jsonl，可以打开文件查看。ON：该文件会被上传以改进模型，服务器收到后即删除。文件不包含名称、存档或时间戳。",
+  "No description.": "无描述。"
+}

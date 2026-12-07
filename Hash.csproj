@@ -52,6 +52,9 @@
     <Compile Remove="Tools/**/*.cs" />
   </ItemGroup>
 
+  <!-- DooDesch.Localization.L10n as linked source plus embedded Localization/*.json; after the Workspace Remove above. -->
+  <Import Project="$(WorkspaceLibPath)/../build/L10n.props" Condition="Exists('$(WorkspaceLibPath)/../build/L10n.props')" />
+
   <!-- Generates DooDesch.ModVersion.Current from this project's own version property, so MelonInfo carries the
        released version and cannot drift out of it. MUST come after the Workspace Remove so CI keeps the file. -->
   <Import Project="$(MSBuildThisFileDirectory)../Workspace/build/ModVersion.props" Condition="Exists('$(MSBuildThisFileDirectory)../Workspace/build/ModVersion.props')" />
@@ -141,6 +144,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Assets/hash/*" Exclude="Assets/hash/preview.html;Assets/hash/s1-mock.js">
       <LogicalName>Hash.Assets.hash.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets/hash/Localization/*.json">
+      <LogicalName>Hash.Assets.hash.Localization.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 

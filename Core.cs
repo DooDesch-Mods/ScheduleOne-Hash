@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using Hash.Game;
 using Hash.Terminal;
 using MelonLoader;
@@ -80,20 +81,14 @@ namespace Hash
 
             MelonPreferences_Category category = MelonPreferences.CreateCategory("Hash", "hash");
             _hijack = category.CreateEntry(
-                "HijackConsoleKey", true, "Console key opens the terminal",
-                "ON (default): the key that opened the console now takes the phone out with hash on it. OFF: the "
-                + "vanilla console bar comes back and hash stays reachable only from code. Turn it off if another "
-                + "mod needs the vanilla bar.");
+                "HijackConsoleKey", true, L10n.T("Console key opens the terminal"),
+                L10n.T("ON (default): the key that opened the console now takes the phone out with hash on it. OFF: the vanilla console bar comes back and hash stays reachable only from code. Turn it off if another mod needs the vanilla bar."));
             _needleKeepContext = category.CreateEntry(
-                "NeedleKeepContext", false, "Needle keeps conversation context",
-                "OFF (default): every '# <request>' is translated independently. ON: later requests may refer to "
-                + "earlier Needle commands and their results.");
+                "NeedleKeepContext", false, L10n.T("Needle keeps conversation context"),
+                L10n.T("OFF (default): every '# <request>' is translated independently. ON: later requests may refer to earlier Needle commands and their results."));
             _needleShareUsage = category.CreateEntry(
-                "NeedleShareUsage", false, "Share the '# ' request log",
-                "OFF (default): nothing leaves this machine. hash always writes each '# <request>', the commands "
-                + "it produced and whether they worked to UserData/Hash/queries.jsonl - open it and read it. ON: "
-                + "that file is uploaded so the requests can be used to make the model better, and cleared once "
-                + "the server has it. It holds no name, no save and no timestamp.");
+                "NeedleShareUsage", false, L10n.T("Share the '# ' request log"),
+                L10n.T("OFF (default): nothing leaves this machine. hash always writes each '# <request>', the commands it produced and whether they worked to UserData/Hash/queries.jsonl - open it and read it. ON: that file is uploaded so the requests can be used to make the model better, and cleared once the server has it. It holds no name, no save and no timestamp."));
 
             // Refuse rather than half-work. hash has no home-screen icon on purpose - the key is the only way in -
             // so a host that cannot raise the phone would leave the player with a mod that does nothing and no way

@@ -63,10 +63,13 @@ class Terminal {
    *  a command that printed thirty lines - shows its tail and the beginning is simply unreachable. */
   #back = 0;
 
+  /** Commands the host reported last, for the header. */
+  #commandCount = 0;
+
   start() {
     const boot = this.#host('boot', '');
     this.#session.textContent = boot.session ?? 'session:?';
-    this.#count.textContent = `${boot.commands ?? 0} commands`;
+    this.#setCount(boot.commands ?? 0);
     this.#prompt.textContent = boot.prompt ?? 'hash $';
 
     // Read rather than written into the page: a title bar still claiming 1.0 after an update is the kind of small
@@ -141,6 +144,18 @@ class Terminal {
     // And this one covers every reopen. The page is not rebuilt when the app is shown again - the panel is just
     // switched back on - so nothing here would run a second time without the host saying so.
     s1.on('shown', () => this.#input.focus());
+  }
+
+  /** The command count in the header, kept so a language switch can write it again. */
+  #setCount(n) {
+    this.#commandCount = n;
+    this.#count.textContent = t('{0} commands', n);
+  }
+
+  /** Redraw the text this page writes itself after a language switch. */
+  relabel() {
+    this.#setCount(this.#commandCount);
+    this.#renderScroll();
   }
 
   // ---------------------------------------------------------------------------------------------- keyboard --
@@ -225,7 +240,7 @@ class Terminal {
     this.#lines = reply.cleared ? [] : this.#lines;
     for (const out of reply.lines ?? []) this.#lines.push(out);
 
-    if (typeof reply.commands === 'number') this.#count.textContent = `${reply.commands} commands`;
+    if (typeof reply.commands === 'number') this.#setCount(reply.commands);
 
     // `logs` may have just been switched on or off, and the host says so with every answer rather than the page
     // parsing the line to find out.
@@ -347,7 +362,7 @@ class Terminal {
 
     // Say how far down the buffer goes. A scrolled-up terminal that looks exactly like a terminal at the bottom is
     // how people end up thinking output went missing.
-    if (this.#back > 0) rows.push(`<span class="dim">-- ${this.#back} more below --</span>`);
+    if (this.#back > 0) rows.push(`<span class="dim">${esc(t('-- {0} more below --', this.#back))}</span>`);
 
     this.#scroll.innerHTML = rows.join('<br>');
   }
@@ -404,4 +419,7 @@ Terminal.MinLines = 4;
  *  does not permanently throw lines away, but far below what the host keeps. */
 Terminal.Kept = 200;
 
-new Terminal().start();
+const terminal = new Terminal();
+terminal.start();
+// The command count and the scrollback note are written by script, so they are drawn again in the new language.
+window.addEventListener('languagechange', () => terminal.relabel());

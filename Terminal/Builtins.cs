@@ -475,7 +475,7 @@ namespace Hash.Terminal
         {
             lines.Add(OutputLine.Out(command.Signature));
 
-            if (command.Description.Length > 0) lines.Add(OutputLine.Out("  " + Fragment(command.Description)));
+            if (command.Description.Length > 0) lines.Add(OutputLine.Out("  " + Fragment(command.DisplayDescription)));
             if (command.Usage.Length > 0) lines.Add(OutputLine.Dim("  e.g. " + command.Usage));
 
             lines.Add(OutputLine.Dim("  " + command.Source));
@@ -493,7 +493,7 @@ namespace Hash.Terminal
             const int Column = 24;
             const int Width = 96;
 
-            string what = command.Description.Length > 0 ? Fragment(command.Description) : command.Signature;
+            string what = command.Description.Length > 0 ? Fragment(command.DisplayDescription) : command.Signature;
             return Pad(command.Word, Column) + Markup.Clip(what, Width - Column);
         }
 

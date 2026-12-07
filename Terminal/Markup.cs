@@ -1,4 +1,5 @@
 using System.Text;
+using DooDesch.Localization;
 
 namespace Hash.Terminal
 {
@@ -49,8 +50,8 @@ namespace Hash.Terminal
                 Signature(sb, set.Command.Signature, set.ArgIndex);
 
                 string description = set.Command.Description.Length > 0
-                    ? set.Command.Description
-                    : "No description.";
+                    ? set.Command.DisplayDescription
+                    : L10n.T("No description.");
 
                 Line(sb, "desc", Clip(description, LineWidth - set.Command.Source.Length - 2)
                                  + "  " + set.Command.Source);
