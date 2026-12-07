@@ -87,6 +87,21 @@ namespace Hash.Game
             return assemblyName;
         }
 
+        /// <summary>The loaded assembly with this name, or null when none is loaded.</summary>
+        internal static Assembly AssemblyNamed(string assemblyName)
+        {
+            if (string.IsNullOrWhiteSpace(assemblyName)) return null;
+
+            try
+            {
+                foreach (Assembly loaded in AppDomain.CurrentDomain.GetAssemblies())
+                    if (string.Equals(loaded.GetName().Name, assemblyName, StringComparison.OrdinalIgnoreCase)) return loaded;
+            }
+            catch (Exception e) { Core.Log?.Warning("the assembly list could not be read for '" + assemblyName + "': " + e.Message); }
+
+            return null;
+        }
+
         internal static string For(Assembly assembly)
         {
             if (assembly == null) return Unknown;

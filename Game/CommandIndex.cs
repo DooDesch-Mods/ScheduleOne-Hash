@@ -124,7 +124,12 @@ namespace Hash.Game
                     word, description, usage,
                     UsageExample.Signature(word, usage),
                     source,
-                    vanilla);
+                    vanilla)
+                {
+                    Owner = vanilla ? null
+                          : type == typeof(DeclaredCommand) ? ModAttribution.AssemblyNamed(DeclaredCommands.OwnerOf(word))
+                          : type.Assembly,
+                };
             }
             catch (Exception e)
             {

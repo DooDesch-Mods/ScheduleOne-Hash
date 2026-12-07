@@ -1,3 +1,5 @@
+using DooDesch.Localization;
+
 namespace Hash.Terminal
 {
     /// <summary>What the terminal knows about one console command.</summary>
@@ -32,6 +34,14 @@ namespace Hash.Terminal
         public string Source { get; }
 
         public bool IsVanilla { get; }
+
+        /// <summary>The mod that supplied the command, whose own translations word its description. Null for vanilla
+        /// and for hash itself.</summary>
+        internal System.Reflection.Assembly Owner { get; init; }
+
+        /// <summary>The description as the player reads it: the owning mod's translation when it ships one.
+        /// <see cref="Description"/> stays English for matching and for the Needle model.</summary>
+        internal string DisplayDescription => Owner == null ? Description : L10n.TFor(Owner, Description);
     }
 
     /// <summary>One candidate value for one argument - an item id, a property code, an NPC.</summary>

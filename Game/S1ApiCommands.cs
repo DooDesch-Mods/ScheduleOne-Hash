@@ -101,7 +101,10 @@ namespace Hash.Game
                 return new CommandInfo(word, description, usage,
                                        UsageExample.Signature(word, usage),
                                        ModAttribution.For(command.GetType()),
-                                       isVanilla: false);
+                                       isVanilla: false)
+                {
+                    Owner = command.GetType().Assembly,
+                };
             }
             catch (Exception e)
             {
