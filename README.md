@@ -10,10 +10,10 @@ real console commands entirely offline.
 
 📖 **Documentation:** [docs.doodesch.de/mods/hash/](https://docs.doodesch.de/mods/hash/)
 
-![Version](https://img.shields.io/badge/version-1.2.9-blue)
+![Version](https://img.shields.io/badge/version-1.3.0-blue)
 ![Game](https://img.shields.io/badge/game-Schedule%20I-purple)
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
-![Sideload](https://img.shields.io/badge/Sideload-1.7.0+-orange)
+![Sideload](https://img.shields.io/badge/Sideload-1.37.0+-orange)
 ![Status](https://img.shields.io/badge/status-working-brightgreen)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/hash.svg)](https://polyfill.doomods.com/mod/hash)
 
@@ -80,7 +80,7 @@ meaning inside commands: `give # 1`, `give #hand 5`, and the rest behave exactly
 ## Requirements
 
 - [MelonLoader](https://melonwiki.xyz/) 0.7.3
-- [Sideload](https://www.nexusmods.com/schedule1/mods/2360) 1.7.0 or newer
+- [Sideload](https://www.nexusmods.com/schedule1/mods/2360) 1.37.0 or newer
 
 Install the complete release package. `Hash.Needle.bin` must remain beside `Hash.dll` in the `Mods` directory;
 the first is the pinned Windows x64 inference engine used by the second.

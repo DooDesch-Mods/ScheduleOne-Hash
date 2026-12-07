@@ -10,7 +10,7 @@
 > command printed, remembers what you typed last session, and turns `# give me five OG Kush seeds` into a real
 > command locally with Cactus Needle. The vanilla console is one input field with no output, no help and no memory.
 
-![Version](https://img.shields.io/badge/version-1.2.9-blue)
+![Version](https://img.shields.io/badge/version-1.3.0-blue)
 ![Game](https://img.shields.io/badge/game-Schedule%20I-purple)
 ![MelonLoader](https://img.shields.io/badge/MelonLoader-0.7.3+-green)
 ![Sideload](https://img.shields.io/badge/Sideload-required-orange)
@@ -41,7 +41,7 @@ Everything is a command: `help` lists them, `help <topic>` narrows, `help <comma
 
 ## Requirements
 
-MelonLoader 0.7.3+ and [Sideload](https://thunderstore.io/c/schedule-i/p/DooDesch/Sideload/) 1.7.0+. Keep the bundled
+MelonLoader 0.7.3+ and [Sideload](https://thunderstore.io/c/schedule-i/p/DooDesch/Sideload/) 1.37.0+. Keep the bundled
 `Hash.Needle.bin` beside `Hash.dll`; both are installed by the package. The console
 has to be switched on in the game's own settings (Settings > Gameplay), and it is host only - that is the game's
 rule, not this mod's. hash says so instead of ignoring you.
