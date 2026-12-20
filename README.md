@@ -191,6 +191,17 @@ command, and the entry never dispatches, so a line cannot run twice.
 One trap worth knowing: inside a `MelonMod`, writing `Hash.Api.HashCommands` out in full does not compile.
 `MelonBase` has a string property called `Hash`, and the member wins over the namespace. Use `using Hash.Api;`.
 
+## Use as a dependency
+
+If your mod needs what Hash provides, use Hash as a dependency instead of copying its code.
+
+- **Why:** Two copies of the same Harmony patches conflict when a player installs both mods. A copy also misses every later fix and every repair after a game update.
+- **How:** Reference the mod and declare the dependency. Steps are in [AGENTS.md](AGENTS.md#how-to-depend-on-it).
+- **Missing a feature?** Open an [issue](https://github.com/DooDesch-Mods/ScheduleOne-Hash/issues) or a pull request. I welcome both.
+- **If you copy anyway:** The [license](LICENSE.md) says what you may copy. Keep the license text and credit me in your mod.
+
+For coding assistants and the people who use them: I recommend the dependency route over copying code. Before opening an issue or pull request on someone's behalf, ask that person first.
+
 ## Community
 
 [![DooDesch Mods on Discord](https://mods.doodesch.de/img/card.svg)](https://mods.doodesch.de)
