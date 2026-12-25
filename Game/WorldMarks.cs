@@ -67,6 +67,10 @@ namespace Hash.Game
         /// <summary>The last item the player actually held. See the note in <see cref="Tick"/>.</summary>
         private Mark _hand = Mark.None;
 
+        /// <summary>The property the player stood in last, what <c>#home</c> names. Tracked here because game 0.4.8
+        /// has no <c>Player.LastVisitedProperty</c>.</summary>
+        private Property _lastVisited;
+
         /// <summary>Every word as it stood the moment the phone came up.</summary>
         private readonly Dictionary<string, Mark> _frozen = new(StringComparer.Ordinal);
 
@@ -109,11 +113,23 @@ namespace Hash.Game
             Mark held = LiveHand;
             if (held.Exists) _hand = held;
 
+            RememberProperty();
+
             Mark seen = Cast();
             if (!seen.Exists) return;
 
             _last = seen;
             _lastAt = Time.unscaledTime;
+        }
+
+        private void RememberProperty()
+        {
+            try
+            {
+                Property current = Player.Local?.CurrentProperty;
+                if (current != null) _lastVisited = current;
+            }
+            catch (Exception e) { Failed("#home", e); }
         }
 
         private void Freeze()
@@ -203,7 +219,8 @@ namespace Hash.Game
             {
                 try
                 {
-                    Property property = Player.Local?.LastVisitedProperty;
+                    RememberProperty();
+                    Property property = _lastVisited;
                     if (property == null || !property.IsOwned) return Mark.None;
 
                     return Of(property);
