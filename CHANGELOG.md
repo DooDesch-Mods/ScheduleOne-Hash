@@ -3,6 +3,12 @@
 All notable changes to hash are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] - 2026-12-25
+
+### Fixed
+
+- Game 0.4.8: `#home` works again.
+
 ## [1.3.1] - 2026-12-07
 
 ### Added
