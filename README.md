@@ -17,7 +17,7 @@ real console commands entirely offline.
 ![Status](https://img.shields.io/badge/status-working-brightgreen)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/hash.svg)](https://polyfill.doomods.com/mod/hash)
 
-[![MLVScan Hash.dll](https://mlvscan.com/attestations/att_6-zjVJh4Ocq99jY1QoGcrFkp/badge.svg)](https://mlvscan.com/attestations/att_6-zjVJh4Ocq99jY1QoGcrFkp)
+[![MLVScan Hash.dll](https://mlvscan.com/attestations/att_7jVgIlxN_YxWfKedT1gdtnvZ/badge.svg)](https://mlvscan.com/attestations/att_7jVgIlxN_YxWfKedT1gdtnvZ)
 
 **[Sideload](https://github.com/DooDesch-Mods/ScheduleOne-Sideload)** · **[Support](https://support.doodesch.de/hash)**
 
