@@ -3,6 +3,12 @@
 All notable changes to hash are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.3] - 2026-12-28
+
+### Fixed
+
+- Game 0.4.9: the console key opens the terminal again instead of the grey console bar.
+
 ## [1.3.2] - 2026-12-25
 
 ### Fixed
