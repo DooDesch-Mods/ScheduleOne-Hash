@@ -1,3 +1,4 @@
+using System.Reflection;
 using HarmonyLib;
 using Il2CppScheduleOne.UI;
 
@@ -11,11 +12,14 @@ namespace Hash.Game
     /// its own <c>InputActionReference</c>, which the player may have rebound, and the only way to honour a rebind
     /// without reimplementing it is to let the game decide the key and intercept what it does next.
     ///
-    /// <para>So the prefix sits on <c>SetIsOpen</c> and answers three questions in order: is the hijack switched on,
+    /// <para>So the prefix sits on the method that opens the panel and answers three questions in order: is the hijack switched on,
     /// is this an open rather than a close, and can we actually put something on screen instead. If any answer is no,
     /// vanilla runs untouched - which is what makes the preference a real escape hatch and not a half-measure.</para>
+    ///
+    /// <para>That method is <c>SetIsOpen(bool)</c> up to game 0.4.8 and <c>Open()</c> from 0.4.9 on. It is looked
+    /// up by name while patching, so the one DLL loads on both.</para>
     /// </summary>
-    [HarmonyPatch(typeof(ConsoleUI), nameof(ConsoleUI.SetIsOpen))]
+    [HarmonyPatch]
     internal static class ConsoleKeyPatch
     {
         /// <summary>Set by Core once the app is registered and the host is known to be new enough.</summary>
@@ -24,9 +28,16 @@ namespace Hash.Game
         /// <summary>Off means the vanilla bar comes back, for a player who prefers it or a mod that needs it.</summary>
         internal static bool Enabled = true;
 
+        [HarmonyTargetMethod]
+        private static MethodBase Target() =>
+            AccessTools.Method(typeof(ConsoleUI), "SetIsOpen") ?? AccessTools.Method(typeof(ConsoleUI), "Open");
+
         [HarmonyPrefix]
-        private static bool Prefix(bool open)
+        private static bool Prefix(object[] __args)
         {
+            // SetIsOpen(false) is a close and stays vanilla's. Open() takes no argument and is always an open.
+            bool open = __args == null || __args.Length == 0 || __args[0] is true;
+
             if (!Enabled || !open || OnOpen == null) return true;
 
             try
