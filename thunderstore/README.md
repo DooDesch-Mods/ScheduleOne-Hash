@@ -6,6 +6,8 @@
 >
 > - **Sideload:** [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2360) · [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Sideload/releases/latest)
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2408) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Hash/releases/latest).
+
 > **Press the console key and get a terminal.** It completes commands and their arguments, it shows what a
 > command printed, remembers what you typed last session, and turns `# give me five OG Kush seeds` into a real
 > command locally with Cactus Needle. The vanilla console is one input field with no output, no help and no memory.

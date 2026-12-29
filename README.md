@@ -8,6 +8,8 @@ real console commands entirely offline.
 
 **Download:** [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2408) · [Thunderstore](https://thunderstore.io/c/schedule-i/p/DooDesch/Hash/) · [GitHub Releases](https://github.com/DooDesch-Mods/ScheduleOne-Hash/releases)
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2408) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Hash/releases/latest).
+
 📖 **Documentation:** [docs.doodesch.de/mods/hash/](https://docs.doodesch.de/mods/hash/)
 
 ![Version](https://img.shields.io/badge/version-1.3.3-blue)
